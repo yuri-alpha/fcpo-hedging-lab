@@ -22,10 +22,10 @@ h1 { font: 500 clamp(44px, 6vw, 72px)/.99 Georgia, serif; margin-top: 10px; lett
 .hero p { margin-top: 14px; color: var(--muted); font-size: 17px; max-width: 590px; line-height: 1.5; }
 .source-line { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 8px 11px; align-items: center; font-size: 13px; color: var(--muted); }
 .badge { background: #e3ede5; color: #275540; padding: 4px 8px; border-radius: 4px; font-weight: 720; }
-.filters { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 17px; padding: 15px 18px; background: #e8eee5; border: 1px solid #d4dfd3; border-radius: 12px; }
+.filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 17px; padding: 15px 18px; background: #e8eee5; border: 1px solid #d4dfd3; border-radius: 12px; }
 .filters label, .evaluation { font-size: 13px; font-weight: 650; color: var(--muted); display: grid; gap: 6px; align-content: start; }
 select, button { font: inherit; color: var(--ink); background: white; border: 1px solid #becdc2; border-radius: 6px; }
-select { width: 100%; padding: 8px 9px; min-height: 35px; }
+select, input { width: 100%; padding: 8px 9px; min-height: 35px; }\ninput { font: inherit; color: var(--ink); background: white; border: 1px solid #becdc2; border-radius: 6px; }
 button { cursor: pointer; padding: 8px 11px; font-size: 13px; font-weight: 650; }
 button:hover { border-color: var(--green); }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
