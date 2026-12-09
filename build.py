@@ -6,6 +6,7 @@ import webbrowser
 from pathlib import Path
 
 from hedge_lab import read_market, summarize, walk_forward
+from risk_controls import historical_tail_metrics, stress_scenarios
 
 
 ROOT = Path(__file__).resolve().parent
@@ -21,7 +22,16 @@ def make_dashboard(market, start, end, provenance, demo=False):
         for window in WINDOWS:
             for cost in COSTS:
                 rows = walk_forward(market, name, window, start, end, cost)
-                cases[f"{name}/{window}/{cost}"] = {"rows": rows, "metrics": summarize(rows)}
+                rolling_pnl = [row["rolling"] for row in rows]
+                cases[f"{name}/{window}/{cost}"] = {
+                    "rows": rows,
+                    "metrics": summarize(rows),
+                    "risk": {
+                        "var95": historical_tail_metrics(rolling_pnl, 0.95),
+                        "var99": historical_tail_metrics(rolling_pnl, 0.99),
+                        "stress": stress_scenarios(rows, cost),
+                    },
+                }
     return {
         "contracts": market.contracts,
         "windows": WINDOWS,
