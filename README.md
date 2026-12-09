@@ -1,12 +1,14 @@
 # FCPO Hedging Lab
 
-**A walk-forward backtest for a Malaysian crude palm oil producer with long inventory exposure.** Compare an unhedged position, a 1:1 short futures hedge, and a rolling minimum-variance hedge across the same months.
+**A commodity risk-control research lab for a Malaysian crude palm oil producer with long inventory exposure.** Compare hedge strategies, quantify historical tail risk, run transparent stress scenarios, and translate a one-month VaR budget into an indicative FCPO hedge size.
 
 **Demo data are synthetic.** The dates label simulated intervals. Results demonstrate the method and the dashboard.
 
 ![Monthly P&L volatility and cumulative P&L for three strategies in the synthetic default scenario](assets/default-scenario.svg)
 
-**[Download the interactive dashboard](https://github.com/yuri-alpha/fcpo-hedging-lab/blob/main/docs/index.html)** · Select the download icon and open `index.html` in your browser. It works offline. Switch futures series, estimation window or assumed round-trip cost, then export the monthly results.
+**[Download the interactive dashboard](https://github.com/yuri-alpha/fcpo-hedging-lab/blob/main/docs/index.html)** · Select the download icon and open `index.html` in your browser. It works offline. Switch futures series, estimation window, assumed round-trip cost and risk budget, then export the monthly results.
+
+**[Read the hiring-manager brief](docs/CASE_STUDY.md)** for the business case, interview walkthrough and resume-ready wording.
 
 ## What the demo shows
 
@@ -19,6 +21,17 @@ Default scenario uses the C1 series, a 24-month estimation window, MYR 2/t round
 | Rolling minimum-variance | 108.6 | 74.3% | −244.4 | 32 |
 
 The rolling hedge reduced variance in the simulation. It also increased a loss or turned a gain into a loss in 32 months. In the simulated September 2024 interval, spot fell by MYR 92/t while futures rose by MYR 224/t. The hedge increased the loss from MYR 92.0/t to MYR 255.4/t. The stress table highlights this kind of basis risk.
+
+## Risk controls and decision support
+
+The dashboard adds one-month historical VaR at 95% and 99%, plus deterministic shocks and a risk-budget sizing estimate for the selected rolling hedge.
+
+- **Historical VaR / ES.** Sort realized out-of-sample monthly P&L from worst to best. VaR is the positive loss at the empirical left-tail cutoff; expected shortfall (ES) is the average loss across the worst `ceil((1 − confidence) × n)` observations. A zero is floored at zero loss. These are historical estimates, not forecasts.
+- **Stress scenarios.** Show the worst paired month, twice the worst observed spot decline with futures flat, and twice the strongest observed futures rally with spot flat. Independent shocks are intentionally hypothetical and help expose basis risk.
+- **Risk-budget capacity.** Enter a monthly VaR budget in MYR. The indicative inventory ceiling is budget divided by one-tonne 95% VaR. The contract estimate rounds down `inventory × latest walk-forward hedge ratio / 25` because an FCPO contract represents 25 tonnes.
+- **Governance.** The input budget is a user assumption, not a regulatory limit or an approved risk appetite. Capacity scales historical VaR linearly and does not account for correlation across inventory, liquidity, margin, basis concentration, market impact, model uncertainty or integer inventory lots.
+
+These controls are designed to make a research result actionable while keeping its assumptions visible. All default results remain synthetic until validated with properly sourced market data.
 
 ## Run locally
 
