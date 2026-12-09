@@ -51,7 +51,8 @@ function render() {
   byId("vol").textContent = fmt(rolling.volatility);
   byId("vol-detail").textContent = "MYR/t · " + fmt(metrics.unhedged.volatility) + " unhedged";
   byId("tail").textContent = fmt(rolling.tail);
-  byId("added").textContent = rolling.added_loss + " / " + rows.length;\n  renderRisk(risk, rows);
+  byId("added").textContent = rolling.added_loss + " / " + rows.length;
+  renderRisk(risk, rows);
 
   const comparison = byId("comparison");
   comparison.replaceChildren();
@@ -186,7 +187,9 @@ function downloadCsv() {
   const header = ["month", "spot_change_myr_t", "futures_change_myr_t", "short_hedge_ratio",
     "unhedged_pnl_myr_t", "one_to_one_pnl_myr_t", "rolling_pnl_myr_t"];
   const lines = selectedCase().rows.map(row => fields.map(field => row[field]).join(","));
-  const url = URL.createObjectURL(new Blob([[header.join(","), ...lines].join("\n") + "\n"], { type: "text/csv" }));
+  const url = URL.createObjectURL(new Blob([[header.join(","), ...lines].join("
+") + "
+"], { type: "text/csv" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = "fcpo-" + (data.demo ? "synthetic-" : "") + contract.value.toLowerCase() + "-"
@@ -211,7 +214,8 @@ for (const choice of ["cumulative", "monthly"]) {
     drawChart(selectedCase().rows);
   });
 }
-byId("download").addEventListener("click", downloadCsv);\nbyId("risk-budget").addEventListener("input", render);
+byId("download").addEventListener("click", downloadCsv);
+byId("risk-budget").addEventListener("input", render);
 chart.addEventListener("pointermove", event => {
   const { displayed, margin, plotW } = chartState;
   const relative = (event.clientX - chart.getBoundingClientRect().left - margin.left) / plotW;
