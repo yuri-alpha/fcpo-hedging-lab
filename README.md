@@ -8,7 +8,9 @@
 
 **[Download the interactive dashboard](https://github.com/yuri-alpha/fcpo-hedging-lab/blob/main/docs/index.html)** · Select the download icon and open `index.html` in your browser. It works offline. Switch futures series, estimation window, assumed round-trip cost and risk budget, then export the monthly results.
 
-**[Read the hiring-manager brief](docs/CASE_STUDY.md)** for the business case, interview walkthrough and resume-ready wording.\n\n## What the demo shows
+**[Read the hiring-manager brief](docs/CASE_STUDY.md)** for the business case, interview walkthrough and resume-ready wording.
+
+## What the demo shows
 
 Default scenario uses the C1 series, a 24-month estimation window, MYR 2/t round-trip cost per unit hedged, and 96 evaluation months from January 2018 to December 2025.
 
