@@ -10,7 +10,7 @@
 <body>
   <header class="site-header"><div class="wrap masthead">
     <a class="brand" href="#top" aria-label="FCPO Hedging Lab home"><span class="mark" aria-hidden="true">↘</span> Hedge Lab</a>
-    <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#stress">Stress months</a><a href="#method">Methodology</a></nav>
+    <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk controls</a><a href="#stress">Stress months</a><a href="#method">Methodology</a></nav>
   </div></header>
   <main class="wrap" id="top">
     <section class="hero" aria-labelledby="title">
@@ -23,7 +23,7 @@
       <label>Futures series<select id="contract"></select></label>
       <label>Estimation window<select id="window"></select></label>
       <label>Round-trip cost<select id="cost"></select></label>
-      <div class="evaluation"><span>Evaluation period</span><strong id="period"></strong></div>
+      <div class="evaluation"><span>Evaluation period</span><strong id="period"></strong></div>\n      <label>Monthly VaR budget (MYR)<input id="risk-budget" type="number" min="1" step="10000" value="100000"></label>
     </section>
     <section id="performance" aria-labelledby="perf-title">
       <div class="section-title"><div><div class="eyebrow">BACKTEST RESULTS</div><h2 id="perf-title">Hedge performance</h2></div>
@@ -51,6 +51,28 @@
           <tbody id="comparison"></tbody>
         </table></div>
         <p class="fine">P&amp;L and volatility in MYR/t. All strategies use the same evaluation months.</p>
+      </article>
+    </section>
+    <section id="risk" aria-labelledby="risk-title">
+      <div class="section-title"><div><div class="eyebrow">PORTFOLIO CONTROLS</div><h2 id="risk-title">Tail risk &amp; risk-budget sizing</h2></div></div>
+      <div class="cards risk-cards" aria-live="polite">
+        <article><h3>1-month VaR · 95%</h3><strong id="var95"></strong><p>Historical loss per tonne · MYR/t</p></article>
+        <article><h3>1-month ES · 95%</h3><strong id="es95"></strong><p>Average loss in the worst 5% tail · MYR/t</p></article>
+        <article><h3>1-month VaR · 99%</h3><strong id="var99"></strong><p>Historical loss per tonne · MYR/t</p></article>
+        <article><h3>Budget-sized inventory</h3><strong id="capacity"></strong><p>Tonnes at the selected VaR budget</p></article>
+      </div>
+      <article class="panel table-panel">
+        <h3>Hedge execution estimate</h3>
+        <p><strong id="contracts"></strong> FCPO contracts at a <strong id="latest-ratio"></strong> latest walk-forward ratio. FCPO lot size: 25 tonnes.</p>
+        <p class="fine">Sizing scales the one-tonne historical 95% VaR linearly. It is an illustrative planning estimate; it omits basis concentration, margin, liquidity, integer exposure rounding and model uncertainty.</p>
+      </article>
+      <article class="panel table-panel">
+        <h3>Deterministic stress scenarios</h3>
+        <div class="table-wrap"><table aria-label="Deterministic risk stress scenarios">
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Spot shock</th><th scope="col">Futures shock</th><th scope="col">Hedge ratio</th><th scope="col">P&amp;L</th><th scope="col">Loss</th></tr></thead>
+          <tbody id="risk-stress-rows"></tbody>
+        </table></div>
+        <p class="fine">Per-tonne impact. Two-times shocks double adverse historical component moves independently; they are sensitivity scenarios, not forecasts.</p>
       </article>
     </section>
     <section id="stress" aria-labelledby="stress-title">
