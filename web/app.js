@@ -44,14 +44,14 @@ function selectedCase() {
 }
 
 function render() {
-  const { rows, metrics } = selectedCase();
+  const { rows, metrics, risk } = selectedCase();
   const rolling = metrics.rolling;
   byId("he").textContent = pct(rolling.effectiveness);
   byId("he").classList.toggle("negative", rolling.effectiveness < 0);
   byId("vol").textContent = fmt(rolling.volatility);
   byId("vol-detail").textContent = "MYR/t · " + fmt(metrics.unhedged.volatility) + " unhedged";
   byId("tail").textContent = fmt(rolling.tail);
-  byId("added").textContent = rolling.added_loss + " / " + rows.length;
+  byId("added").textContent = rolling.added_loss + " / " + rows.length;\n  renderRisk(risk, rows);
 
   const comparison = byId("comparison");
   comparison.replaceChildren();
@@ -80,6 +80,29 @@ function render() {
   byId("stress-table").hidden = !worst;
   byId("stress-unit").hidden = !worst;
   drawChart(rows);
+}
+
+function renderRisk(risk, rows) {
+  const budget = Number(byId("risk-budget").value);
+  const var95 = risk.var95.var;
+  byId("var95").textContent = fmt(var95);
+  byId("es95").textContent = fmt(risk.var95.expected_shortfall);
+  byId("var99").textContent = fmt(risk.var99.var);
+
+  const latestRatio = rows.at(-1).ratio;
+  byId("latest-ratio").textContent = pct(latestRatio);
+  const capacity = Number.isFinite(budget) && budget > 0 && var95 > 0 ? budget / var95 : null;
+  byId("capacity").textContent = capacity === null ? "—" : fmt(capacity);
+  byId("contracts").textContent = capacity === null
+    ? "—"
+    : String(Math.floor(capacity * latestRatio / 25));
+
+  const body = byId("risk-stress-rows");
+  body.replaceChildren();
+  for (const scenario of risk.stress) {
+    tableRow(body, [scenario.name, fmt(scenario.spot_shock), fmt(scenario.futures_shock),
+      pct(scenario.ratio), fmt(scenario.pnl), fmt(scenario.loss)]);
+  }
 }
 
 function svgElement(name, attributes, value) {
@@ -188,7 +211,7 @@ for (const choice of ["cumulative", "monthly"]) {
     drawChart(selectedCase().rows);
   });
 }
-byId("download").addEventListener("click", downloadCsv);
+byId("download").addEventListener("click", downloadCsv);\nbyId("risk-budget").addEventListener("input", render);
 chart.addEventListener("pointermove", event => {
   const { displayed, margin, plotW } = chartState;
   const relative = (event.clientX - chart.getBoundingClientRect().left - margin.left) / plotW;
